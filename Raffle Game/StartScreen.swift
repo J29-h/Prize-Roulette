@@ -12,14 +12,12 @@ struct StartScreen: View {
 
     var body: some View {
         VStack(alignment: .center, spacing: 24) {
-            // elm logo from assets (replace "elmLogo" with your actual asset name if different)
             ZStack {
                 Circle().fill(.white.opacity(0.06)).frame(width: 140, height: 140)
-                Image("Logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 100, height: 100) // slightly larger for raster logo
-                    .shadow(color: Color.blue.opacity(0.8), radius: 16) // adjust or remove if not desired
+                Image(systemName: "gift.fill")
+                    .font(.system(size: 64))
+                    .foregroundStyle(.white)
+                    .shadow(color: Color.blue.opacity(0.8), radius: 16)
             }
             .padding(.bottom, 8)
 

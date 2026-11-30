@@ -405,7 +405,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Raffle-Game-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Elm Annual Anniversary";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prize Roulette";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -441,7 +441,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Raffle-Game-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Elm Annual Anniversary";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prize Roulette";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (

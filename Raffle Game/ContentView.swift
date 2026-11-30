@@ -34,7 +34,7 @@ struct ContentView: View {
             vm.resetAll()
         }
         // Global default font for the app UI
-        .environment(\.font, .custom("Elm-Regular", size: 22))
+        .environment(\.font, .system(size: 22, design: .rounded))
     }
 }
 
