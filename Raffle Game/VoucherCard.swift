@@ -11,67 +11,75 @@ struct VoucherCard: View {
     let amount: Int
 
     static let aspectRatio: CGFloat = 1.6
+    /// Where the tear-off stub ends, as a fraction of the width.
+    private static let stub: CGFloat = 0.30
 
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
-            ZStack {
-                RoundedRectangle(cornerRadius: w * 0.07, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [Color(red: 0.36, green: 0.17, blue: 0.62),
-                                     Color(red: 0.55, green: 0.22, blue: 0.70),
-                                     Color(red: 0.98, green: 0.55, blue: 0.22)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )
+            let h = geo.size.height
+            let corner = w * 0.06
+            let notch = w * 0.045
+            let stubX = w * Self.stub
 
-                // Soft decorative circles
-                Circle()
-                    .fill(.white.opacity(0.10))
-                    .frame(width: w * 0.55)
-                    .offset(x: -w * 0.38, y: -w * 0.22)
-                Circle()
-                    .fill(.white.opacity(0.07))
-                    .frame(width: w * 0.40)
-                    .offset(x: w * 0.40, y: w * 0.22)
+            ZStack(alignment: .leading) {
+                LinearGradient(
+                    colors: [Color(red: 0.42, green: 0.20, blue: 0.72),
+                             Color(red: 0.62, green: 0.24, blue: 0.70)],
+                    startPoint: .topLeading, endPoint: .bottomTrailing)
 
-                // Perforation line
+                // Stub tint
+                Rectangle()
+                    .fill(Color(red: 0.98, green: 0.55, blue: 0.22).opacity(0.85))
+                    .frame(width: stubX)
+
+                // Perforation between the notches
                 Path { p in
-                    p.move(to: CGPoint(x: w * 0.30, y: w * 0.06))
-                    p.addLine(to: CGPoint(x: w * 0.30, y: geo.size.height - w * 0.06))
+                    p.move(to: CGPoint(x: stubX, y: notch * 1.6))
+                    p.addLine(to: CGPoint(x: stubX, y: h - notch * 1.6))
                 }
-                .stroke(.white.opacity(0.45), style: StrokeStyle(lineWidth: max(1, w * 0.008), dash: [w * 0.025, w * 0.02]))
+                .stroke(.white.opacity(0.6),
+                        style: StrokeStyle(lineWidth: max(1, w * 0.007), lineCap: .round,
+                                           dash: [w * 0.02, w * 0.022]))
 
                 HStack(spacing: 0) {
                     Image(systemName: "gift.fill")
-                        .font(.system(size: w * 0.13))
+                        .font(.system(size: w * 0.11, weight: .semibold))
                         .foregroundStyle(.white)
-                        .frame(width: w * 0.30)
+                        .frame(width: stubX)
 
-                    VStack(spacing: w * 0.01) {
-                        Text("\(amount)")
-                            .font(.system(size: w * 0.17, weight: .heavy, design: .rounded))
-                            .minimumScaleFactor(0.5)
-                        Text("ريال")
-                            .font(.system(size: w * 0.055, weight: .semibold, design: .rounded))
-                            .opacity(0.9)
+                    VStack(spacing: h * 0.03) {
                         Text("قسيمة شراء")
-                            .font(.system(size: w * 0.06, weight: .bold, design: .rounded))
-                            .padding(.horizontal, w * 0.04)
-                            .padding(.vertical, w * 0.012)
-                            .background(Capsule().fill(.white.opacity(0.18)))
-                            .padding(.top, w * 0.015)
+                            .font(.system(size: w * 0.055, weight: .semibold, design: .rounded))
+                            .opacity(0.85)
+                        HStack(alignment: .firstTextBaseline, spacing: w * 0.02) {
+                            Text(verbatim: "\(amount)")
+                                .font(.system(size: w * 0.15, weight: .heavy, design: .rounded))
+                                .monospacedDigit()
+                            Text("ر.س")
+                                .font(.system(size: w * 0.05, weight: .bold, design: .rounded))
+                                .opacity(0.85)
+                        }
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                     }
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
+                    .padding(.horizontal, w * 0.04)
                 }
-                .environment(\.layoutDirection, .leftToRight)
             }
-            .clipShape(RoundedRectangle(cornerRadius: w * 0.07, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: w * 0.07, style: .continuous)
-                    .stroke(.white.opacity(0.35), lineWidth: max(1, w * 0.006))
-            )
+            // Ticket shape: rounded card with a notch above and below the perforation
+            .mask {
+                ZStack {
+                    RoundedRectangle(cornerRadius: corner, style: .continuous)
+                    Circle().frame(width: notch * 2).position(x: stubX, y: 0)
+                        .blendMode(.destinationOut)
+                    Circle().frame(width: notch * 2).position(x: stubX, y: h)
+                        .blendMode(.destinationOut)
+                }
+                .compositingGroup()
+            }
+            .environment(\.layoutDirection, .leftToRight)
         }
         .aspectRatio(Self.aspectRatio, contentMode: .fit)
     }
