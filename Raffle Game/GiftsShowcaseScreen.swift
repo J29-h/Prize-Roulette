@@ -48,9 +48,7 @@ struct GiftsShowcaseScreen: View {
                                 .opacity(showCard ? 1 : 0)
                                 .animation(.easeInOut(duration: 0.6), value: showCard)
 
-                            Image(assetNameFor(prize: item))
-                                .resizable()
-                                .scaledToFit()
+                            PrizeArtwork(prize: item, assetName: assetNameFor(prize: item))
                                 .frame(maxWidth: geo.size.width * 0.7,
                                        maxHeight: geo.size.height * 0.45,
                                        alignment: .center)
@@ -198,9 +196,7 @@ struct GiftsShowcaseScreen: View {
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(Color.white.opacity(0.12), lineWidth: 1)
                         )
-                    Image(assetNameFor(prize: prize))
-                        .resizable()
-                        .scaledToFit()
+                    PrizeArtwork(prize: prize, assetName: assetNameFor(prize: prize))
                         .padding(8)
                         .shadow(color: Color.orange.opacity(0.4), radius: 8)
                 }
@@ -282,10 +278,6 @@ struct GiftsShowcaseScreen: View {
             return "Galaxy"
         case "Apple iPhone 17 Pro":
             return "iPhone"
-        case "قسيمة شراء 2000":
-            return "Cupon1"
-        case "قسيمة شراء 1500":
-            return "Cupon2"
         default:
             return prize.symbolName
         }

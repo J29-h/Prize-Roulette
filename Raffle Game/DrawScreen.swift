@@ -211,10 +211,6 @@ struct DrawScreen: View {
             return "Galaxy"
         case "Apple iPhone 17 Pro":
             return "iPhone"
-        case "قسيمة شراء 2000":
-            return "Cupon1"
-        case "قسيمة شراء 1500":
-            return "Cupon2"
         default:
             return prize.symbolName
         }
@@ -256,9 +252,7 @@ private struct UnifiedGiftCard: View {
                     .blendMode(.plusLighter)
                 }
 
-                Image(assetName)
-                    .resizable()
-                    .scaledToFit()
+                PrizeArtwork(prize: prize, assetName: assetName)
                     .frame(height: 160)
                     .shadow(color: (isActive ? Color.orange : Color.purple).opacity(0.6),
                             radius: isActive ? 22 : 12, x: 0, y: isActive ? 12 : 6)
