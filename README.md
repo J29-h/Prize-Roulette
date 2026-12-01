@@ -2,6 +2,16 @@
 
 A macOS prize-draw roulette game built in **SwiftUI** for live events. It runs on a big screen, draws winning ticket numbers one prize at a time, and builds suspense with a countdown and rolling numbers. The interface is in Arabic.
 
+## Screenshots
+
+![Start screen](docs/screenshots/1-start.png)
+
+| Prize showcase | All prizes |
+|---|---|
+| ![Prize showcase](docs/screenshots/2-showcase.png) | ![Prize grid](docs/screenshots/3-prizes.png) |
+
+![Winning number revealed, with confirm and redraw](docs/screenshots/4-winner.png)
+
 ## How it works
 
 1. **Showcase:** a cinematic screen presents all the prizes.
